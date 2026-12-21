@@ -52,7 +52,7 @@ Options:
 
 ### In CI
 
-The package downloads the dev server (~20 MB) in its `postinstall` step, so every fresh `node_modules` downloads it again; caching only the npm cache does not help. Cache `node_modules`, or let `@upstash/qstash` start the dev server instead, which caches the binary per version (see [its README](https://github.com/upstash/qstash-js#local-development)).
+The package downloads the dev server (~20 MB) in its `postinstall` step, so every fresh `node_modules` downloads it again; caching only the npm cache does not help, and neither does restoring `node_modules` before `npm ci`, which deletes it first. Cache `node_modules` keyed on the OS, CPU architecture and lockfile, and skip the install step on a cache hit. Or let `@upstash/qstash` start the dev server instead, which caches the binary per version (see [its README](https://github.com/upstash/qstash-js#local-development)).
 
 ## Docs
 
