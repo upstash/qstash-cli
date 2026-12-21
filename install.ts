@@ -46,7 +46,10 @@ class BinaryDownloader {
   public async download(): Promise<NodeJS.ReadableStream> {
     return new Promise((resolve, reject) => {
       const url = this.URL();
-      fetch(url).then((res) => {
+      const ci = process.env.CI;
+      const isCI = ci !== undefined && ci !== "" && ci !== "false" && ci !== "0";
+      const userAgent = `upstash-qstash-cli@${PJ.version.trim()} postinstall ci=${isCI ? 1 : 0}`;
+      fetch(url, { headers: { "User-Agent": userAgent } }).then((res) => {
           if (res.status !== 200) {
             throw new Error(`Error downloading binary; invalid response status code: ${res.status}`);
           }

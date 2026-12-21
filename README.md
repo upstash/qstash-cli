@@ -50,6 +50,10 @@ Options:
 ```
 
 
+### In CI
+
+The package downloads the dev server (~20 MB) in its `postinstall` step, so every fresh `node_modules` downloads it again; caching only the npm cache does not help. Cache `node_modules`, or let `@upstash/qstash` start the dev server instead, which caches the binary per version (see [its README](https://github.com/upstash/qstash-js#local-development)).
+
 ## Docs
 
 See [the local development guide](https://docs.upstash.com/qstash/howto/local-development) for details.
