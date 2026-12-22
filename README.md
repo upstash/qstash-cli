@@ -52,7 +52,13 @@ Options:
 
 ### In CI
 
-The package downloads the dev server (~20 MB) in its `postinstall` step, so every fresh `node_modules` downloads it again; caching only the npm cache does not help, and neither does restoring `node_modules` before `npm ci`, which deletes it first. Cache `node_modules` keyed on the OS, CPU architecture and lockfile, and skip the install step on a cache hit. Or let `@upstash/qstash` start the dev server instead, which caches the binary per version (see [its README](https://github.com/upstash/qstash-js#local-development)).
+The `postinstall` step downloads the dev server (~20 MB) once per version and caches it, so later installs copy it instead of downloading it again. A clean CI runner starts without that cache, so save and restore the directory, keyed on the OS, CPU architecture and lockfile:
+
+- Linux: `~/.cache/upstash/qstash-server` (or under `$XDG_CACHE_HOME`)
+- macOS: `~/Library/Caches/upstash/qstash-server`
+- Windows: `%LOCALAPPDATA%\upstash\qstash-server`
+
+Set `QSTASH_DEV_CACHE_DIR` to an absolute path to use another directory. In a Docker build, delete the directory in the same `RUN` as the install to keep the cached copy out of the image. The cache is shared with [`@upstash/qstash`](https://github.com/upstash/qstash-js#local-development).
 
 ## Docs
 
