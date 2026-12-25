@@ -50,6 +50,16 @@ Options:
 ```
 
 
+### In CI
+
+The `postinstall` step downloads the dev server (~20 MB) once per version and caches it, so later installs copy it instead of downloading it again. A clean CI runner starts without that cache, so save and restore the directory, keyed on the OS, CPU architecture and lockfile:
+
+- Linux: `~/.cache/upstash/qstash-server` (or under `$XDG_CACHE_HOME`)
+- macOS: `~/Library/Caches/upstash/qstash-server`
+- Windows: `%LOCALAPPDATA%\upstash\qstash-server`
+
+Set `QSTASH_DEV_CACHE_DIR` to an absolute path to use another directory. In a Docker build, delete the directory in the same `RUN` as the install to keep the cached copy out of the image. The cache is shared with [`@upstash/qstash`](https://github.com/upstash/qstash-js#local-development).
+
 ## Docs
 
 See [the local development guide](https://docs.upstash.com/qstash/howto/local-development) for details.
