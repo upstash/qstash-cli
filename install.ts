@@ -185,6 +185,8 @@ class BinaryDownloader {
             case ".tar.gz":
               const untar = tar.extract({
                 cwd: BIN_DIR,
+                // As root, tar would chown to the archive's uid, which fails in containers without CAP_CHOWN.
+                preserveOwner: false,
                 // tar only warns when writing a file fails (a full disk), leaving a truncated binary behind.
                 onwarn: (code, message) => {
                   if (code === 'TAR_ENTRY_ERROR') reject(new Error(`Error extracting binary: ${message}`));
